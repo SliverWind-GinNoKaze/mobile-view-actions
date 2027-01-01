@@ -1,0 +1,41 @@
+import { getLanguage } from "obsidian";
+const zh = getLanguage().startsWith("zh");
+export const text = zh
+  ? {
+      more: "更多操作",
+      ribbon: "打开功能区",
+      unavailable: "当前版本无法打开功能区",
+      name: "右上角操作",
+      desc: "原位横滑仅适用于网页界面。原生界面下将展开横向面板。",
+      ribbonTitle: "左下角功能区",
+      ribbonDesc: "选择自定义布局可调整图标和名称。",
+      layout: "布局",
+      fold: "单列竖滑",
+      scroll: "横向滚动",
+      inline: "原位横滑",
+      grid: "网格",
+      system: "原生菜单",
+      names: "显示名称",
+      size: "图标大小（像素）",
+      rows: "最多显示行数（0 为自动）",
+      columns: "网格列数",
+    }
+  : {
+      more: "More actions",
+      ribbon: "Open ribbon",
+      unavailable: "Ribbon is unavailable in this version.",
+      name: "Header actions",
+      desc: "Inline scrolling opens a horizontal panel when the native interface is on.",
+      ribbonTitle: "Bottom left ribbon",
+      ribbonDesc: "Choose a custom layout to adjust icons and labels.",
+      layout: "Layout",
+      fold: "Vertical list",
+      scroll: "Horizontal strip",
+      inline: "Inline scrolling",
+      grid: "Grid",
+      system: "System menu",
+      names: "Show names",
+      size: "Icon size in pixels",
+      rows: "Maximum rows (0 for auto)",
+      columns: "Grid columns",
+    };

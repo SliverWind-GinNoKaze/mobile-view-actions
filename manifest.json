@@ -1,0 +1,9 @@
+{
+  "id": "mobile-view-actions",
+  "name": "Mobile View Actions",
+  "version": "0.1.0",
+  "minAppVersion": "1.13.0",
+  "description": "Collapse extra mobile header actions into a menu or scroll them horizontally. Open the ribbon from the native interface.",
+  "author": "SliverWind-GinNoKaze",
+  "isDesktopOnly": false
+}

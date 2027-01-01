@@ -1,0 +1,142 @@
+.is-mobile .mod-root .view-header > .view-actions > .mva-extra {
+  display: none;
+}
+
+body.is-mobile .mod-root .view-header > .view-actions.mva-scroll {
+  display: flex;
+  visibility: visible;
+  min-width: 0;
+  max-inline-size: min(48vw, 22rem);
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  overflow-x: auto;
+  overflow-y: hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x proximity;
+  scrollbar-width: none;
+}
+
+.is-mobile
+  .mod-root
+  .view-header
+  > .view-actions.mva-scroll::-webkit-scrollbar {
+  display: none;
+}
+
+.is-mobile .mod-root .view-header > .view-actions.mva-scroll > * {
+  flex: 0 0 auto;
+  scroll-snap-align: start;
+}
+
+body.is-mobile .mva-dropdown {
+  position: fixed;
+  inset-block-start: calc(var(--mva-top) + 5px);
+  inset-inline-end: max(10px, var(--safe-area-inset-right, 0px));
+  z-index: var(--layer-menu, 100);
+  max-inline-size: calc(100vw - 20px);
+  padding: 5px;
+  border: 1px solid var(--background-modifier-border);
+  border-radius: 16px;
+  background: var(--background-primary);
+  color: var(--text-normal);
+  box-shadow: var(--shadow-s);
+}
+
+body.is-mobile .mva-dropdown.mva-ribbon {
+  inset: auto auto calc(var(--mva-bottom) + 6px)
+    max(10px, var(--safe-area-inset-left, 0px));
+}
+
+.mva-dropdown > div {
+  max-block-size: min(
+    var(--mva-height),
+    calc(
+      100vh -
+        var(
+          --mva-top,
+          calc(
+            var(--safe-area-inset-top, 0px) + var(--view-header-height, 64px)
+          )
+        ) -
+        var(--mva-bottom, 76px) - 24px
+    )
+  );
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+
+.mva-dropdown .mva-list {
+  inline-size: min(17rem, 80vw);
+}
+.mva-icons .mva-list {
+  inline-size: 52px;
+}
+.mva-dropdown .mva-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--mva-cols), minmax(0, 1fr));
+  inline-size: min(calc(var(--mva-cols) * 86px), 88vw);
+}
+.mva-icons .mva-grid {
+  inline-size: min(calc(var(--mva-cols) * 52px), 88vw);
+}
+.mva-dropdown .mva-strip {
+  display: flex;
+  max-inline-size: min(74vw, 22rem);
+  scroll-snap-type: x proximity;
+}
+
+.mva-dropdown button {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  gap: 10px;
+  inline-size: 100%;
+  min-block-size: 48px;
+  block-size: auto;
+  padding: 8px 10px;
+  border-radius: 11px;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  font-size: var(--font-ui-medium);
+  font-weight: var(--font-normal);
+  text-align: start;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+.mva-dropdown .mva-strip button {
+  flex: 0 0 auto;
+  inline-size: max-content;
+  max-inline-size: 64vw;
+  scroll-snap-align: start;
+}
+.mva-dropdown .mva-grid button {
+  flex-direction: column;
+  gap: 4px;
+  text-align: center;
+  font-size: var(--font-ui-small);
+}
+.mva-dropdown.mva-icons button,
+.mva-dropdown .mva-grid button {
+  justify-content: center;
+  padding-inline: 4px;
+}
+.mva-icons .mva-strip button {
+  min-inline-size: 48px;
+}
+.mva-dropdown .mva-icon {
+  display: flex;
+  flex: none;
+  color: var(--text-muted);
+}
+.mva-dropdown .mva-icon svg {
+  width: var(--mva-size);
+  height: var(--mva-size);
+}
+.mva-dropdown button:active,
+.mva-dropdown button:focus-visible {
+  background: var(--background-modifier-hover);
+}
+.mva-list button span:last-child {
+  text-wrap: balance;
+}
