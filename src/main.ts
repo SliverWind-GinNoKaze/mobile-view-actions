@@ -43,7 +43,7 @@ function openRibbon(
       }));
     if (actions.length) {
       dropdown(
-        doc.createElement("button"),
+        createEl("button", { type: "button" }),
         doc.body,
         actions,
         panel,
@@ -79,7 +79,7 @@ function bindRibbon(app: App, settings: { ribbon: Panel }) {
   const own = Object.getOwnPropertyDescriptor(chrome, "getNavbarButtons");
   const id = "navbar:mva-ribbon";
   const button = {
-    el: app.workspace.rootSplit.doc.createElement("button"),
+    el: createEl("button", { type: "button" }),
     title: text.ribbon,
     icon: "lucide-menu",
     enabled: true,
